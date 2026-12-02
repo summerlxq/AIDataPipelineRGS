@@ -1,3 +1,23 @@
+Robotic Arm Components:
+Follower System: Consists of two ViperX robot arms fitted with custom 3D-printed "see-through" fingers lined with gripping tape for maximum visual clarity and non-slip contact.
+Leader System: Uses two smaller WindowX robot arms retrofitted with a 3D-printed "handle and scissor" mechanism: ease user backdriving and allow continuous gripper control. 
+A rubber band load-balancing mechanism counteracts gravity to prevent operator fatigue.
+Visual & Sensing Setup: Four commodity webcams stream 480×640 RGB video (top, front, and two wrist-mounted cameras) connected to a Linux workstation via USB.
+
+
+ACT: action chunking with transformers (ALOHA-> low-cost open-source hardware system for bimanual teleoperation)
+key design: predicting sequence of actions
+cheaper tele-operation interface (under 20k)
+can easily operate with 10 minutes of demonstration data
+end-to-end imitation learning algorithm designed to solve compounding error and non-Markovian confounders (future states depend not just on current state, but also past history) in high-precision visual control
+
+
+sources:
+tonyzhaozh.github.io/aloha/
+https://www.roboticsproceedings.org/rss19/p016.pdf
+
+
+
 what is 3d modelling?
 - process of creating a 3d digital representation of an object, character, or scene in specialized software, usually to turn ideas into tangible products
 - used across many industries and sectors like healthcare (prosthetics), entertainment (visual effects), architecture (interior design), manufacturing (product design) etc.
