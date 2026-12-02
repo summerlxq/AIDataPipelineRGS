@@ -1,22 +1,67 @@
 Robotic Arm Components:
+
 Follower System: Consists of two ViperX robot arms fitted with custom 3D-printed "see-through" fingers lined with gripping tape for maximum visual clarity and non-slip contact.
 Leader System: Uses two smaller WindowX robot arms retrofitted with a 3D-printed "handle and scissor" mechanism: ease user backdriving and allow continuous gripper control. 
 A rubber band load-balancing mechanism counteracts gravity to prevent operator fatigue.
 Visual & Sensing Setup: Four commodity webcams stream 480×640 RGB video (top, front, and two wrist-mounted cameras) connected to a Linux workstation via USB.
 
+Teleoperation Procedure:
+relies on direct joint-space mapping rather than task-space (end-effector) mapping (basically copy-paste VS telling the robot where it ends up-> no care for middle process)
+The user manually manipulates the leader WidowX arms, and joint targets are read and transmitted to the follower ViperX arms at 50Hz.
+Internal PID controllers inside the Dynamixel actuators track position targets at >1kHz in non-bilateral position control mode.
+Joint-space control guarantees high-bandwidth execution, avoids inverse kinematics (IK) failures near robot singularities, and dampens small user vibrations.
 
-ACT: action chunking with transformers (ALOHA-> low-cost open-source hardware system for bimanual teleoperation)
+
+ACT: 
+
+action chunking with transformers (ALOHA-> low-cost open-source hardware system for bimanual teleoperation)
 key design: predicting sequence of actions
-cheaper tele-operation interface (under 20k)
-can easily operate with 10 minutes of demonstration data
+cheaper, high success tele-operation interface with costs under 20k and an 80-90% success rate with 10 minutes of demonstration data
 end-to-end imitation learning algorithm designed to solve compounding error and non-Markovian confounders (future states depend not just on current state, but also past history) in high-precision visual control
 
+1. Data Collection & Preprocessing Procedure
+Human demonstrations recorded at 50Hz using setup
+Actions are defined as target joint positions read directly from the leader arms (rather than follower positions), capturing force information implicitly via joint offsets under PID control.
+Observations combine follower joint positions (\(14\)-DoF total) and RGB images from all 4 cameras.
+
+2. Action Chunking Procedure
+Instead of predicting a single action \(a_t\) per timestep, the policy predicts a sequence of target joint positions over a temporal chunk of size \(k\) (e.g., \(k=100\)), modeling \(\pi_\theta(a_{t:t+k} | s_t)\).
+This reduces the effective task horizon by a factor of \(k\), preventing compounding errors over time and mitigating non-Markovian confounders like intermediate pauses during teleoperation.
+
+3. Temporal Ensembling Procedure
+To prevent jerky movements caused by discrete switches every \(k\) steps, ACT queries the policy at every single timestep.
+This yields overlapping action sequence predictions for identical timesteps.
+Predictions are combined via an exponential weighted average: \[w_i = \exp(-m \cdot i)\] where \(w_0\) represents the weight for the oldest prediction. This aggregates actions predicted for the same timestep to ensure smooth, continuous trajectory execution without introducing temporal lag bias.
+
+4. CVAE Architecture & Model Training Procedure
+Generative CVAE Formulation: ACT is built as a Conditional Variational Autoencoder (CVAE) to model non-deterministic, multi-modal human demonstrations (produces diff outputs, multiple actions)
+CVAE Encoder (Training Only):
+Receives current joint positions and the target ground-truth action sequence \(a_{t:t+k}\) prepended with a learned [CLS] token.
+Processes the sequence through a BERT-like Transformer encoder to output the parameters (mean and variance) of a latent style variable \(z\) (a 32-dimensional Gaussian vector).
+CVAE Decoder (Policy):
+Processes 4 RGB camera images using ResNet-18 feature extractors, flattens them, and appends 2D sinusoidal position embeddings.
+Concatenates image feature sequences (\(1200 \times 512\)), joint position embeddings, and projected style variable \(z\) to form a Transformer encoder input.
+A Transformer decoder uses cross-attention over encoder outputs with fixed position embedding queries to produce a \(k \times 14\) action tensor.
+Loss Objective: The network is trained end-to-end using an L1 reconstruction loss on target joint actions alongside a KL-divergence regularization term weighted by hyperparameter \(\beta\).
+
+5. Real-Time Inference Procedure
+At test time, the CVAE encoder is discarded.
+The latent style variable \(z\) is deterministically set to zero (the mean of the prior distribution).
+The CVAE decoder processes incoming live camera frames and joint positions, generating action sequence predictions in ~0.01 seconds per query on an NVIDIA RTX 2080 Ti GPU.
+
+Baseline Comparison: Standard imitation learning baselines (BeT, BC-ConvMLP, RT-1, VINN) achieved 0% success on almost all real-world tasks past the initial stage due to error accumulation and non-Markovian behavior.
+
+Key Ablation Evidence
+Action Chunk Size (\(k\)): Increasing chunk size \(k\) from 1 (fully closed-loop) to 100 boosted task success from 1% to 44% across benchmark tasks.
+CVAE Objective: Training ACT without the CVAE objective on human demonstration datasets caused success rates to plummet from 35.3% to 2%, demonstrating that CVAE modeling is vital for stochastic human data.
+Teleoperation Frequency: A user study showed that reducing control frequency from 50Hz to 5Hz resulted in a 62% increase in completion time for fine manipulation tasks (\(p < 0.001\)).
 
 sources:
 tonyzhaozh.github.io/aloha/
 https://www.roboticsproceedings.org/rss19/p016.pdf
 
 
+3D Modelling:
 
 what is 3d modelling?
 - process of creating a 3d digital representation of an object, character, or scene in specialized software, usually to turn ideas into tangible products
@@ -46,3 +91,22 @@ SLS (selective laser sintering)
   - can produce strong and complex components
   - often used in industrial manufacturing and engineering
 
+benefits of 3D printing
+customisation: products can be tailored to individual needs and preferences
+rapid prototyping: quick creation of physical prototypes to test designs
+reduced material wastage: only the material needed to construct the object is generally used
+design flexibility: allows the creation of complex structures that may be difficult to manufacture traditionally
+cost-effective for small batches: avoids the need for expensive moulds and specialised production equipment
+accessibility: individuals, schools and small businesses can produce their own designs
+easy modification: digital models can be edited without having to recreate an entire physical design
+innovation: encourages experimentation and the development of new products
+
+limitations of 3D printing
+slow production: printing layer by layer makes production extremely slow, taking from hours up to several days
+size restrictions: build volume of product is limited to the printer’s build area
+design complexity and surface imperfections: some designs require support structures which have to be removed after printing, causing rough surfaces on the product
+limited mass production efficiency: other traditional manufacturing methods are faster and cheaper when manufacturing in larger quantities
+environmental concerns: plastic waste from failed prototypes contribute to pollution
+safety concerns: fumes, chemical exposure, and heat exposure can pose as safety hazards
+
+comparisons
