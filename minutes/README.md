@@ -26,7 +26,7 @@
 - Discussion and prototyping of set-up for robotic arm transportation
 - Laser cutting of materials used for set-up
 
-## 3 Dec
+## 3 dec
 - Briefing on project details
   - Learning of how Vision Language Action model (VLA) and ACT work together to sort items and possibly play tic tac toe
 - Laser cutting of joints for materials used for set-up
