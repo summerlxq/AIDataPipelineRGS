@@ -45,3 +45,12 @@ How it works
 - The latent style variable \(z\) is deterministically set to zero (the mean of the prior distribution).
 - The CVAE decoder processes incoming live camera frames and joint positions, generating action sequence predictions in ~0.01 seconds per query on an NVIDIA RTX 2080 Ti GPU.
 
+#Limitations
+- Needs lots of good demonstrations. Typically around 50 or more per task, and they need to be clean. If the human demonstrator is jerky or inconsistent, the robot learns that too.
+- One task, one policy. A standard ACT policy learns one specific job. It doesn't understand language ("now pick up the red block") and doesn't carry skills over to new tasks without retraining.
+- Poor generalization. It can be thrown off by new objects, different lighting, or a camera that's moved a bit. It's mostly good at situations that look like its training data.
+- Open-loop chunks. While it's executing a chunk, it isn't re-checking the world. Temporal ensembling (blending overlapping predictions) helps with smoothness, but it adds lag and can blur very precise motions. Chunk size is also a hyperparameter you have to tune per task.
+- Struggles with contact-rich or force-sensitive tasks. It mainly uses vision and joint positions, with no built-in sense of force or touch, so tasks like insertion or tight-tolerance assembly are harder.
+- No memory or long-horizon reasoning. It makes decisions from the current observation, not a long history, so multi-stage tasks with hidden state are tough without extra structure (like a high-level planner on top). 
+- Averages out multiple valid ways to do something. It uses a CVAE to handle different demonstration styles, but at test time the latent variable is typically set to zero, so you get one "typical" behavior rather than a choice.
+- Embodiment-specific. Data is tied to a particular robot, its joint space, and its camera setup. Demos from one arm don't easily transfer to another.
