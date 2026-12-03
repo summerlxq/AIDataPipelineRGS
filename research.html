@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4ef">
-  <meta name="description" content="Research notes on Action Chunking with Transformers, 3D modelling, 3D printing, and Python environments.">
+  <meta name="description" content="Research notes on Action Chunking with Transformers, the robot data pipeline, 3D printing, and Python environments.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2218%22 fill=%22%23183b32%22/%3E%3Ctext x=%2220%22 y=%2228%22 text-anchor=%22middle%22 font-family=%22Georgia%22 font-size=%2224%22 fill=%22%23f5f4ef%22%3EA%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="content.css">
   <title>Research notes — AI Data Pipeline</title>
@@ -107,8 +107,46 @@
           </ul>
         </section>
 
+        <section id="pipeline">
+          <p class="eyebrow">02 · Data to deployment</p>
+          <h2>A robot-learning <em>pipeline</em></h2>
+          <p>The team’s pipeline notes connect teleoperated demonstrations to model training, robot deployment, and a feedback loop. This is a working overview of the intended process, not a claim that every stage is already implemented.</p>
+          <figure class="pipeline-diagram">
+            <img src="assets/images/data_pipeline.jpg" alt="Diagram showing robot demonstrations becoming organized and preprocessed data, then an ACT or future VLA model, deployment, and evaluation feedback">
+            <figcaption>Project data-pipeline sketch, including the current ACT direction and possible future VLA work.</figcaption>
+          </figure>
+          <ol>
+            <li><strong>Collect demonstrations:</strong> teleoperate a leader arm while recording synchronized camera images, joint positions, and gripper state. Language descriptions may also be useful for future VLA training.</li>
+            <li><strong>Organize episodes:</strong> structure the collected experience for storage and reuse. The notes mention HDF5 and RLDS formats.</li>
+            <li><strong>Process data:</strong> normalize values, resize images consistently, and chunk actions into sequences for training.</li>
+            <li><strong>Train a model:</strong> the current research focus is an ACT policy using a CVAE and Transformer; VLA training is a possible future direction for language-conditioned tasks.</li>
+            <li><strong>Deploy and evaluate:</strong> run the trained policy on the robot, measure task outcomes, and review unsuccessful attempts.</li>
+            <li><strong>Refine:</strong> collect targeted demonstrations for failure cases, add them to the dataset, and retrain and evaluate the policy.</li>
+          </ol>
+
+          <h3>Ideas for improving the pipeline</h3>
+          <div class="data-grid">
+            <div class="data-card">
+              <h3>Diversify demonstrations</h3>
+              <p>Vary object shapes, sizes, positions, orientations, and environmental conditions to make the training data more representative.</p>
+            </div>
+            <div class="data-card">
+              <h3>Adapt action chunks</h3>
+              <p>Explore changing chunk length to suit the task, with shorter chunks where more responsive or precise control is needed.</p>
+            </div>
+            <div class="data-card">
+              <h3>Compare chunk sizes</h3>
+              <p>Test different fixed chunk lengths and compare task performance to balance planning distance and control precision.</p>
+            </div>
+            <div class="data-card">
+              <h3>Learn from failures</h3>
+              <p>Identify repeated failure cases, collect additional demonstrations for those situations, then retrain and evaluate the policy.</p>
+            </div>
+          </div>
+        </section>
+
         <section id="making">
-          <p class="eyebrow">02 · Workshop concepts</p>
+          <p class="eyebrow">03 · Workshop concepts</p>
           <h2>3D modelling &amp; <em>printing</em></h2>
           <p>3D modelling is the process of creating a digital representation of an object, character, or scene with specialized software, often to turn an idea into a tangible product. It is used in areas including healthcare (such as prosthetics), entertainment (visual effects), architecture (interior design), and manufacturing (product design).</p>
           <h3>From model to physical object</h3>
@@ -136,11 +174,25 @@
             </div>
           </div>
           <h3>Benefits of 3D printing</h3>
-          <p class="subtle">The source notes include this heading but do not yet list specific benefits.</p>
+          <ul>
+            <li><strong>Customisation:</strong> adapt products to individual needs and preferences.</li>
+            <li><strong>Reduced material waste:</strong> printing can use material more efficiently, although supports and failed prints may still create waste.</li>
+            <li><strong>Design flexibility:</strong> create complex shapes that can be difficult to make with traditional methods.</li>
+            <li><strong>Small-batch access:</strong> make prototypes and short runs without expensive moulds or specialized production equipment.</li>
+            <li><strong>Easy iteration:</strong> edit a digital model and print a revised design without rebuilding the entire physical design.</li>
+          </ul>
+          <h3>Limitations to consider</h3>
+          <ul>
+            <li><strong>Slow production:</strong> layer-by-layer printing can take hours or days.</li>
+            <li><strong>Build-volume limits:</strong> the printer’s working area restricts part size.</li>
+            <li><strong>Surface finish and supports:</strong> complex designs may need supports that must be removed, sometimes leaving rough surfaces.</li>
+            <li><strong>Less efficient at high volume:</strong> traditional manufacturing is often faster and cheaper for large production runs.</li>
+            <li><strong>Environmental and safety concerns:</strong> failed plastic prints create waste, and heat, fumes, or chemicals can present hazards.</li>
+          </ul>
         </section>
 
         <section id="python">
-          <p class="eyebrow">03 · Development practice</p>
+          <p class="eyebrow">04 · Development practice</p>
           <h2>A consistent Python <em>environment</em></h2>
           <p>A consistent Python environment can be created with a virtual environment: an isolated workspace for installing and managing dependencies for one project without affecting the global Python environment. It creates a “bubble” so project changes do not interfere with other projects.</p>
           <h3>Why use a virtual environment?</h3>
@@ -161,6 +213,7 @@
         <h2>On this page</h2>
         <a href="#act">Action Chunking (ACT)</a>
         <a href="#act-limitations">ACT limitations</a>
+        <a href="#pipeline">Robot data pipeline</a>
         <a href="#making">3D modelling &amp; printing</a>
         <a href="#python">Python environments</a>
       </nav>
