@@ -3,7 +3,7 @@
 - Laser cutting workshop
 ![laser gears](../assets/images/gears.JPG)
 - Cutting, drilling, and bending of acrylic with heat
-
+![acrylic piece](../assets/images/IMG_1128.JPG)
 - Soldering workshop
 - 2D design workshop with LibreCad
 - 3D design workshop with FreeCad
