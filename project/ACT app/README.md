@@ -6,3 +6,6 @@
 ![act ss6](../assets/images/action-chunking-app/ac6.jpeg)
 ![act ss7](../assets/images/action-chunking-app/ac7.jpeg)
 ![act ss8](../assets/images/action-chunking-app/ac8.jpeg)
+
+![vibecoding](../assets/images/vibecoding.JPG)
+![gameapp](../assets/images/gameapp.JPG)
