@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="Research notes on Action Chunking with Transformers, 3D modelling, 3D printing, and Python environments.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2218%22 fill=%22%23183b32%22/%3E%3Ctext x=%2220%22 y=%2228%22 text-anchor=%22middle%22 font-family=%22Georgia%22 font-size=%2224%22 fill=%22%23f5f4ef%22%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="content.css">
+  <title>Research notes — AI Data Pipeline</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="wordmark" href="index.html" aria-label="AI Data Pipeline home">
+        <span class="mark" aria-hidden="true">A</span>
+        <span>AI Data Pipeline<br>RGS Research Journal</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="research.html" aria-current="page">Research</a>
+        <a href="minutes.html">Meeting minutes</a>
+        <a href="project.html">ACT app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Research notebook</p>
+        <h1>Ideas, methods &amp; <em>the details.</em></h1>
+        <p class="page-lead">Research notes collected by the team: the ACT imitation-learning method, the making process behind 3D-printed parts, and how Python environments keep project dependencies consistent.</p>
+      </div>
+    </header>
+
+    <div class="wrap page-layout">
+      <article class="article-content">
+        <section id="act">
+          <p class="eyebrow">01 · Imitation learning</p>
+          <h2>Action Chunking with <em>Transformers</em></h2>
+          <p>Action Chunking with Transformers (ACT) is an end-to-end imitation-learning algorithm for high-precision visual control. It is designed to address compounding error and non-Markovian confounders, where future states depend not only on the current state but also on past history.</p>
+          <p>The notes describe ACT with ALOHA, a low-cost, open-source bimanual teleoperation system. Its key idea is to predict a sequence of actions instead of a single next action; the teleoperation hardware is described as costing under $20,000, and the system can operate with around 10 minutes of demonstration data.</p>
+
+          <h3>Robot, cameras &amp; control</h3>
+          <div class="data-grid">
+            <div class="data-card">
+              <h3>Follower system</h3>
+              <p>Two robot arms fitted with custom 3D-printed, see-through fingers lined with gripping tape for visual clarity and non-slip contact.</p>
+            </div>
+            <div class="data-card">
+              <h3>Leader system</h3>
+              <p>Two smaller robot arms with 3D-printed handle-and-scissor mechanisms for easier backdriving and continuous gripper control. A rubber-band load-balancing mechanism counteracts gravity and helps prevent operator fatigue.</p>
+            </div>
+            <div class="data-card">
+              <h3>Vision &amp; sensing</h3>
+              <p>Four commodity webcams stream 480 × 640 RGB video: top, front, and two wrist-mounted views, connected to a Linux workstation over USB.</p>
+            </div>
+            <div class="data-card">
+              <h3>Joint-space control</h3>
+              <p>Leader WidowX joint targets are sent to follower ViperX arms at 50 Hz. Internal Dynamixel PID controllers track position targets above 1 kHz in non-bilateral position-control mode.</p>
+            </div>
+          </div>
+          <p>ACT uses direct joint-space mapping rather than task-space (end-effector) mapping: it copies the demonstrated joint motion instead of only specifying where the end effector should end up. The notes describe this as high-bandwidth control that avoids inverse-kinematics failures near robot singularities and dampens small user vibrations.</p>
+
+          <h3>From demonstrations to actions</h3>
+          <ol class="step-list">
+            <li>
+              <strong>Data collection &amp; preprocessing</strong>
+              <p>Human demonstrations are recorded at 50 Hz. Actions are target joint positions read directly from the leader arms rather than the follower positions, capturing force information implicitly through joint offsets under PID control. Observations combine follower joint positions (14 DoF total) with RGB images from all four cameras.</p>
+            </li>
+            <li>
+              <strong>Action chunking</strong>
+              <p>Instead of predicting one action <code>a<sub>t</sub></code> at a time, the policy predicts a chunk of target joint positions of length <code>k</code> (for example, <code>k = 100</code>): <code>π<sub>θ</sub>(a<sub>t:t+k</sub> | s<sub>t</sub>)</code>. Chunking reduces the effective task horizon by a factor of <code>k</code>, helping prevent compounding error and handling non-Markovian pauses during teleoperation.</p>
+            </li>
+            <li>
+              <strong>Temporal ensembling</strong>
+              <p>The policy is queried every timestep, producing overlapping predictions for the same future actions rather than switching abruptly between chunks. Predictions for a shared timestep are combined using exponential weights <code>w<sub>i</sub> = exp(−m · i)</code>; the notes define <code>w<sub>0</sub></code> as the weight for the oldest prediction. The weighted average aims to make execution smoother without adding temporal-lag bias.</p>
+            </li>
+          </ol>
+
+          <h3>CVAE architecture &amp; training</h3>
+          <p>ACT uses a Conditional Variational Autoencoder (CVAE) to model the multiple valid styles that may appear in human demonstrations.</p>
+          <ul>
+            <li><strong>Training-only encoder:</strong> takes current joint positions and the ground-truth action sequence <code>a<sub>t:t+k</sub></code>, prepended with a learned <code>[CLS]</code> token. A BERT-like Transformer encoder produces the mean and variance of a 32-dimensional Gaussian latent style variable <code>z</code>.</li>
+            <li><strong>Policy decoder:</strong> processes four RGB camera images using ResNet-18 feature extractors, flattens the features, and adds 2D sinusoidal positional embeddings. The notes describe image feature sequences of <code>1200 × 512</code>, combined with joint-position embeddings and projected <code>z</code> as Transformer encoder input. A Transformer decoder uses cross-attention and fixed positional-embedding queries to produce a <code>k × 14</code> action tensor.</li>
+            <li><strong>Training objective:</strong> an L1 reconstruction loss on target joint actions plus a KL-divergence regularization term weighted by hyperparameter <code>β</code>.</li>
+          </ul>
+
+          <h3>Real-time inference</h3>
+          <p>At test time, the CVAE encoder is discarded and the latent style variable is set to zero (the prior mean). The decoder processes live camera frames and joint positions; the notes report about 0.01 seconds per query on an NVIDIA RTX 2080 Ti GPU.</p>
+        </section>
+
+        <section id="act-limitations">
+          <p class="eyebrow">ACT · Considerations</p>
+          <h2>Known <em>limitations</em></h2>
+          <ul>
+            <li><strong>Needs clean demonstrations:</strong> typically around 50 or more per task; inconsistent or jerky demonstrations can be learned by the robot.</li>
+            <li><strong>One task, one policy:</strong> a standard ACT policy learns one specific job. It does not understand language instructions such as “now pick up the red block,” and it does not transfer skills to new tasks without retraining.</li>
+            <li><strong>Limited generalization:</strong> new objects, lighting changes, or a moved camera can throw off a policy trained for a particular setup.</li>
+            <li><strong>Open-loop action chunks:</strong> the robot does not re-check the world while executing a chunk. Temporal ensembling can smooth movement but may add lag or blur precise motions; chunk size needs tuning for each task.</li>
+            <li><strong>Contact-rich tasks:</strong> vision and joint positions do not provide built-in force or touch sensing, making insertion and tight-tolerance assembly harder.</li>
+            <li><strong>Limited memory and long-horizon reasoning:</strong> decisions use the current observation rather than a long history, so multi-stage tasks with hidden state may need an additional high-level planner.</li>
+            <li><strong>Multiple valid behaviors:</strong> although the CVAE models different demonstration styles, setting the latent variable to zero at test time tends to produce one typical behavior rather than choosing among alternatives.</li>
+            <li><strong>Embodiment-specific data:</strong> demonstrations are tied to a robot’s joint space and camera setup, so data from one arm does not transfer easily to another.</li>
+          </ul>
+        </section>
+
+        <section id="making">
+          <p class="eyebrow">02 · Workshop concepts</p>
+          <h2>3D modelling &amp; <em>printing</em></h2>
+          <p>3D modelling is the process of creating a digital representation of an object, character, or scene with specialized software, often to turn an idea into a tangible product. It is used in areas including healthcare (such as prosthetics), entertainment (visual effects), architecture (interior design), and manufacturing (product design).</p>
+          <h3>From model to physical object</h3>
+          <p>3D printing, also called additive manufacturing, creates a physical object from a digital model by building it layer by layer. The process depends on a 3D model and generally includes:</p>
+          <ol>
+            <li><strong>Design:</strong> create the model in modelling software.</li>
+            <li><strong>Export:</strong> save it in a suitable file format.</li>
+            <li><strong>Slice:</strong> divide the model into thin layers and generate printer instructions.</li>
+            <li><strong>Print:</strong> construct the object layer by layer using the selected material.</li>
+            <li><strong>Post-process:</strong> remove supports, clean, or sand the printed part where needed.</li>
+          </ol>
+          <h3>Common printing processes</h3>
+          <div class="data-grid">
+            <div class="data-card">
+              <h3>FDM</h3>
+              <p>Fused deposition modelling melts plastic filament and deposits it layer by layer. It is the most common process in the notes and is used for prototypes, household objects, and functional parts.</p>
+            </div>
+            <div class="data-card">
+              <h3>SLA</h3>
+              <p>Stereolithography uses light to harden liquid resin. It produces smooth, detailed results and is used for jewellery, miniatures, and dental models.</p>
+            </div>
+            <div class="data-card">
+              <h3>SLS</h3>
+              <p>Selective laser sintering uses a laser to fuse powder. It can produce strong, complex components and is used in industrial manufacturing and engineering.</p>
+            </div>
+          </div>
+          <h3>Benefits of 3D printing</h3>
+          <p class="subtle">The source notes include this heading but do not yet list specific benefits.</p>
+        </section>
+
+        <section id="python">
+          <p class="eyebrow">03 · Development practice</p>
+          <h2>A consistent Python <em>environment</em></h2>
+          <p>A consistent Python environment can be created with a virtual environment: an isolated workspace for installing and managing dependencies for one project without affecting the global Python environment. It creates a “bubble” so project changes do not interfere with other projects.</p>
+          <h3>Why use a virtual environment?</h3>
+          <ol>
+            <li><strong>Dependency isolation:</strong> dependencies are pre-written code the project relies on, such as libraries, frameworks, or modules—for example, a math library used by code that needs a sine wave. Projects can use different libraries or versions without conflicting; installing a newer version globally might otherwise override a version another project needs.</li>
+            <li><strong>Avoiding package conflicts:</strong> keeping each project’s dependencies isolated prevents version clashes.</li>
+            <li><strong>Reproducibility:</strong> other developers or servers can recreate the setup. <code>pip freeze</code> can generate a <code>requirements.txt</code> listing installed dependencies and versions; recreate that environment with <code>pip install -r requirements.txt</code>.</li>
+            <li><strong>A clean global environment:</strong> global installs can clutter Python and cause unintended side effects—for example, upgrading a globally installed package might break an unrelated project.</li>
+            <li><strong>Easier collaboration:</strong> teammates can set up project environments quickly and accurately.</li>
+            <li><strong>Development best practice:</strong> use an isolated environment to keep project dependencies predictable.</li>
+          </ol>
+        </section>
+
+        <p><a class="back-link" href="minutes.html">See how these topics came up in the meeting notes ↗</a></p>
+      </article>
+
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <a href="#act">Action Chunking (ACT)</a>
+        <a href="#act-limitations">ACT limitations</a>
+        <a href="#making">3D modelling &amp; printing</a>
+        <a href="#python">Python environments</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span><strong>AIDataPipelineRGS</strong> · RGS research journal</span>
+      <a class="back-link" href="index.html">Back to home ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
