@@ -54,3 +54,38 @@ How it works
 - No memory or long-horizon reasoning. It makes decisions from the current observation, not a long history, so multi-stage tasks with hidden state are tough without extra structure (like a high-level planner on top). 
 - Averages out multiple valid ways to do something. It uses a CVAE to handle different demonstration styles, but at test time the latent variable is typically set to zero, so you get one "typical" behavior rather than a choice.
 - Embodiment-specific. Data is tied to a particular robot, its joint space, and its camera setup. Demos from one arm don't easily transfer to another.
+
+## data pipeline
+![data pipeline process](../assets/images/data-pipeline.jpg)
+1. data collection
+- teleoperation
+  - leader arm: controlled by humans
+  - follower arm: robot arm that copies action by human
+- synchronized data
+  - RGBD images: what the robot sees
+  - joint positions & gripper state: how the robot is moving (eg. angle of joint)
+  - for VLA: language annotations (words describing what is happening)
+
+2. data organization
+- HDFS: format storing large amounts of structured data, like images
+- RLDS: format for organizing robot-learning experiences into steps
+
+3. data processing
+- normalize: adjust to consistent scale
+- resize: adjust image to consistent size
+- *CHUNK*: allows robot to predict whole sequences
+
+4. model training
+- current: ACT policy (CVAE + transformer)
+  - learns patterns
+  - predicts action chunks
+  - CVAE: predicts different ways to perform an action
+- future: VLA training
+  - follows language based instructions
+
+5. deployment
+- put trained AI model into robot
+- robot processes information
+- robot uses learnt information to carry out task
+
+6. feedback & refinement
