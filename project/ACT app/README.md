@@ -1,1 +1,8 @@
-
+![act ss1](../assets/images/action-chunking-app/ac1.jpeg)
+![act ss2](../assets/images/action-chunking-app/ac2.jpeg)
+![act ss3](../assets/images/action-chunking-app/ac3.jpeg)
+![act ss4](../assets/images/action-chunking-app/ac4.jpeg)
+![act ss5](../assets/images/action-chunking-app/ac5.jpeg)
+![act ss6](../assets/images/action-chunking-app/ac6.jpeg)
+![act ss7](../assets/images/action-chunking-app/ac7.jpeg)
+![act ss8](../assets/images/action-chunking-app/ac8.jpeg)
