@@ -1,12 +1,14 @@
 # minutes
 ## 30 nov
-- Laser cutting workshop 
+- Laser cutting workshop
+![laser gears](../assets/images/gears.JPG)
 - Cutting, drilling, and bending of acrylic with heat
+
 - Soldering workshop
 - 2D design workshop with LibreCad
 - 3D design workshop with FreeCad
 
-![laser gears](../assets/images/gears.JPG)
+
 
 ## 1 dec
 - 3D design workshop + exporting into 3D printer learning
