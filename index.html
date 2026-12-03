@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIDataPipelineRGS · Project Research Log</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #71717a;
+      --border: #e4e4e7;
+      --accent: #18181b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.6; }
+    em { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+    header { border-bottom: 1px solid var(--border); background: rgba(250, 249, 246, 0.9); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 100; }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 1.5rem; max-width: 960px; margin: 0 auto; flex-wrap: wrap; gap: 1rem; }
+    .brand { font-weight: 700; letter-spacing: 0.12em; text-decoration: none; color: var(--text); font-size: 0.95rem; }
+    nav { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: 0.9rem; }
+    nav a { text-decoration: none; color: var(--muted); }
+    nav a:hover, nav a.active { color: var(--text); font-weight: 500; }
+    .hero { padding: 4.5rem 0 3.5rem; }
+    .eyebrow { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 1rem; font-family: ui-monospace, monospace; }
+    .hero h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 700; letter-spacing: 0.14em; line-height: 1.1; margin-bottom: 0.4rem; }
+    .hero .subtitle { font-size: 1.35rem; color: var(--muted); font-family: Georgia, serif; font-style: italic; margin-bottom: 1.5rem; }
+    .hero .lead { font-size: 1.25rem; max-width: 620px; margin-bottom: 2rem; }
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.25rem; }
+    .pill { font-size: 0.82rem; padding: 0.35rem 0.85rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); font-family: ui-monospace, monospace; }
+    .btn-primary { display: inline-block; padding: 0.75rem 1.4rem; background: var(--accent); color: #fff; text-decoration: none; border-radius: 6px; font-size: 0.9rem; font-weight: 500; }
+    .ticker-wrap { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); overflow: hidden; padding: 0.85rem 0; white-space: nowrap; }
+    .ticker { display: inline-block; animation: marquee 28s linear infinite; font-size: 0.88rem; color: var(--muted); }
+    .ticker span { margin: 0 0.75rem; }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    section { padding: 4rem 0; border-bottom: 1px solid var(--border); }
+    .section-header { margin-bottom: 2.25rem; }
+    .section-header h2 { font-size: 2rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.75rem; text-decoration: none; color: inherit; display: flex; flex-direction: column; justify-content: space-between; }
+    .card:hover { border-color: var(--text); transform: translateY(-2px); }
+    .card-num { font-family: ui-monospace, monospace; font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.75rem; }
+    .stat-num { font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .checklist { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.75rem; list-style: none; }
+    .checklist li { display: flex; align-items: center; gap: 0.85rem; padding: 0.65rem 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+    .checklist li:last-child { border-bottom: none; }
+    footer { padding: 3rem 0; color: var(--muted); font-size: 0.88rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">AIDATAPIPELINE · RGS</a>
+      <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="research.html">Research <em>&amp; lit review</em></a>
+        <a href="minutes.html">Meeting <em>minutes</em></a>
+        <a href="project.html">ACT <em>app</em></a>
+        <a href="results.html">Results</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container">
+    <div class="hero">
+      <div class="eyebrow">RGS 2026 · Project Research Log</div>
+      <h1>A I &nbsp; P I P E L I N E</h1>
+      <div class="subtitle">robotic manipulation &amp; imitation learning</div>
+      <p class="lead">An AI data pipeline: from raw demonstrations to a trained manipulation policy.</p>
+      <div class="meta-pills">
+        <span class="pill">Log Active · 2026</span>
+        <span class="pill">Imitation learning</span>
+        <span class="pill">Dataset engineering</span>
+        <span class="pill">ACT Policy</span>
+      </div>
+      <a href="#sections" class="btn-primary">Open the log ↓</a>
+    </div>
+  </div>
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>Imitation learning</span> <span>✳</span>
+      <span>Data pipeline</span> <span>✳</span>
+      <span>ACT</span> <span>✳</span>
+      <span>Diffusion policy</span> <span>✳</span>
+      <span>Trajectories</span> <span>✳</span>
+      <span>Dataset engineering</span> <span>✳</span>
+    </div>
+  </div>
+  <section id="sections">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Log</div>
+        <h2>The <em>sections</em></h2>
+        <p>One entry per project session inside each section, structured for review.</p>
+      </div>
+      <div class="cards-grid">
+        <a href="research.html" class="card"><div><div class="card-num">01</div><h3>Research <em>&amp; lit review</em></h3><p>ACT vs Diffusion Policy and underlying benchmarks.</p></div><div class="card-link">Open ↗</div></a>
+        <a href="minutes.html" class="card"><div><div class="card-num">02</div><h3>Meeting <em>minutes</em></h3><p>Session notes, team discussions, and milestones.</p></div><div class="card-link">Open ↗</div></a>
+        <a href="project.html" class="card"><div><div class="card-num">03</div><h3>ACT <em>application</em></h3><p>Pipeline scripts, lab photos, and upcoming steps.</p></div><div class="card-link">Open ↗</div></a>
+        <a href="results.html" class="card"><div><div class="card-num">04</div><h3>Results <em>&amp; demos</em></h3><p>Evaluation metrics, trajectory clips, and policy demos.</p></div><div class="card-link">Open ↗</div></a>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Project snapshot</div>
+        <h2>Current <em>metrics</em></h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-num">3</div><div class="stat-label">candidate policies under review</div></div>
+        <div class="stat-box"><div class="stat-num">4</div><div class="stat-label">pipeline stages planned</div></div>
+        <div class="stat-box"><div class="stat-num">1</div><div class="stat-label">ACT application in development</div></div>
+      </div>
+    </div>
+  </section>
+  <section style="border-bottom: none;">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Milestone 1</div>
+        <h2>To-<em>do</em></h2>
+        <p>Initial planned tasks for team tracking.</p>
+      </div>
+      <ul class="checklist">
+        <li><input type="checkbox" checked disabled /> Training policies: ACT vs Diffusion Policy comparison</li>
+        <li><input type="checkbox" checked disabled /> Dataset auditing &amp; camera modality selection (RGB vs RGB-D)</li>
+        <li><input type="checkbox" disabled /> Trajectory cleaning and smoothing</li>
+        <li><input type="checkbox" disabled /> Cleaning and purging of noisy demonstration data</li>
+        <li><input type="checkbox" disabled /> ACT model training &amp; policy evaluation</li>
+      </ul>
+    </div>
+  </section>
+  <div class="container">
+    <footer>
+      <div><strong>AIDataPipelineRGS</strong> · AI Data Pipeline Research Log</div>
+      <div>Hosted on GitHub Pages</div>
+    </footer>
+  </div>
+</body>
+</html>
