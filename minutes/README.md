@@ -6,7 +6,7 @@
 - 2D design workshop with LibreCad
 - 3D design workshop with FreeCad
 
-![laser gears](assets/images/laser gears.JPG)
+![laser gears](assets/images/laser-gears.JPG)
 
 ## 1 dec
 - 3D design workshop + exporting into 3D printer learning
