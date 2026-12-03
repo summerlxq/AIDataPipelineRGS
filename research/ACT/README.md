@@ -45,7 +45,7 @@ How it works
 - The latent style variable \(z\) is deterministically set to zero (the mean of the prior distribution).
 - The CVAE decoder processes incoming live camera frames and joint positions, generating action sequence predictions in ~0.01 seconds per query on an NVIDIA RTX 2080 Ti GPU.
 
-#Limitations
+# Limitations
 - Needs lots of good demonstrations. Typically around 50 or more per task, and they need to be clean. If the human demonstrator is jerky or inconsistent, the robot learns that too.
 - One task, one policy. A standard ACT policy learns one specific job. It doesn't understand language ("now pick up the red block") and doesn't carry skills over to new tasks without retraining.
 - Poor generalization. It can be thrown off by new objects, different lighting, or a camera that's moved a bit. It's mostly good at situations that look like its training data.
