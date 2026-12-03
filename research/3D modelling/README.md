@@ -27,7 +27,10 @@ types of 3d printing (examples)
   - can produce strong and complex components
   - often used in industrial manufacturing and engineering
  
-benefits of 3D printing
+pictures
+![3D modelling](../assets/images/IMG-1067.jpeg)
+![3D printing](../assets/images/IMG-1126.jpeg)
+
 
 
 
