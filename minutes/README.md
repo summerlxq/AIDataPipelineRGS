@@ -6,8 +6,6 @@
 - 2D design workshop with LibreCad
 - 3D design workshop with FreeCad
 
-![laser gears](assets/images/laser-gears.JPG)
-
 ## 1 dec
 - 3D design workshop + exporting into 3D printer learning
 - Safety briefing: use robotic arms only with the supervision of Mr Jon
