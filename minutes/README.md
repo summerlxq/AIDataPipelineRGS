@@ -28,5 +28,8 @@
 
 ## 3 Dec
 - Briefing on project details
+  - Learning of how Vision Language Action model (VLA) and ACT work together to sort items and possibly play tic tac toe
 - Laser cutting of joints for materials used for set-up
-  
+- Learning of robotic arm tel-operation for SO101 and AgileX
+- Coding of interactive APP teaching Active Chunking Transformers (ACT) with Claude AI model
+- Design of joints version 2.0 for transport set-up
