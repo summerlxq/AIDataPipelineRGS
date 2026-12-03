@@ -1,24 +1,24 @@
 # ACT
-action chunking with transformers
-works with ALOHA: low-cost open-source hardware system for bimanual teleoperation)
-key design: predicting sequence of actions
-cheaper tele-operation interface (under 20k)
-can easily operate with 10 minutes of demonstration data
-end-to-end imitation learning algorithm designed to solve compounding error and non-Markovian confounders (future states depend not just on current state, but also past history) in high-precision visual control
+- action chunking with transformers
+  - works with ALOHA: low-cost open-source hardware system for bimanual teleoperation)
+  - key design: predicting sequence of actions
+  - cheaper tele-operation interface (under 20k)
+  - can easily operate with 10 minutes of demonstration data
+  - end-to-end imitation learning algorithm designed to solve compounding error and non-Markovian confounders (future states depend not just on current state, but also past history) in high-precision visual control
 
-structure
-Follower System: Consists of two robot arms fitted with custom 3D-printed "see-through" fingers lined with gripping tape for maximum visual clarity and non-slip contact.
-Leader System: Uses two smaller robot arms retrofitted with a 3D-printed "handle and scissor" mechanism: ease user backdriving and allow continuous gripper control. 
-A rubber band load-balancing mechanism counteracts gravity to prevent operator fatigue.
-Visual & Sensing Setup: Four commodity webcams stream 480×640 RGB video (top, front, and two wrist-mounted cameras) connected to a Linux workstation via USB.
+## structure
+- Follower System: Consists of two robot arms fitted with custom 3D-printed "see-through" fingers lined with gripping tape for maximum visual clarity and non-slip contact.
+- Leader System: Uses two smaller robot arms retrofitted with a 3D-printed "handle and scissor" mechanism: ease user backdriving and allow continuous gripper control. 
+  - A rubber band load-balancing mechanism counteracts gravity to prevent operator fatigue.
+- Visual & Sensing Setup: Four commodity webcams stream 480×640 RGB video (top, front, and two wrist-mounted cameras) connected to a Linux workstation via USB.
 
 How it works
-it relies on direct joint-space mapping rather than task-space (end-effector) mapping (basically copy-paste VS telling the robot where it ends up-> no care for middle process)
-The user manually manipulates the leader WidowX arms, and joint targets are read and transmitted to the follower ViperX arms at 50Hz.
-Internal PID controllers inside the Dynamixel actuators track position targets at >1kHz in non-bilateral position control mode.
-Joint-space control guarantees high-bandwidth execution, avoids inverse kinematics (IK) failures near robot singularities, and dampens small user vibrations.
+- it relies on direct joint-space mapping rather than task-space (end-effector) mapping (basically copy-paste VS telling the robot where it ends up-> no care for middle process)
+- The user manually manipulates the leader WidowX arms, and joint targets are read and transmitted to the follower ViperX arms at 50Hz.
+- Internal PID controllers inside the Dynamixel actuators track position targets at >1kHz in non-bilateral position control mode.
+- Joint-space control guarantees high-bandwidth execution, avoids inverse kinematics (IK) failures near robot singularities, and dampens small user vibrations.
 
-Process
+## process
 1. Data Collection & Preprocessing Procedure
 - Human demonstrations recorded at 50Hz using setup
 - Actions are defined as target joint positions read directly from the leader arms (rather than follower positions), capturing force information implicitly via joint offsets under PID control.
