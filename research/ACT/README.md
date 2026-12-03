@@ -89,3 +89,12 @@ How it works
 - robot uses learnt information to carry out task
 
 6. feedback & refinement
+
+### improvements
+| step | improvements | explanation | benefits |
+| --- | --- | --- | --- |
+| data collection | collect more diverse demonstrations | objects of different shapes & sizes vary positions & orientations vary environmental positions | less need to recollect data when environments change better recognition of different objects in different environments |
+| data processing | adaptive action chunking | instead of using the same chunk size for every situation, the robot could use different chunk sizes depending on the task | more responsive greater precision during movements that require specificity |
+| data processing | optimise action chunk size | experiment with different action chunk sizes & compare their performances too few actions may be inefficient too many actions may confuse the robot | balance between planning and efficiency |
+| refinement | use failure-based data collection  | introduce a feedback loop when a robot fails repeatedly at a particular task deploy trained model identify unsuccessful tasks collect additional demonstrations of difficult situations add to training dataset retrain & evaluate ACT model | less time wasted collecting data more targeted training better performance |
+
