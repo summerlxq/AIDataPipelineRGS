@@ -22,4 +22,7 @@
 - Discussion and prototyping of set-up for robotic arm transportation
 - Laser cutting of materials used for set-up
 
-
+## 3 Dec
+- Briefing on project details
+- Laser cutting of joints for materials used for set-up
+  
