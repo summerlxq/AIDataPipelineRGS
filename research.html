@@ -35,37 +35,13 @@
       </div>
     </header>
 
-    <nav class="wrap day-index" aria-label="Research days">
-      <h2>Browse by day</h2>
-      <div class="research-day-links">
-        <a class="research-day-link" href="#dec-1">
-          <span>01 · Research foundations</span>
-          <strong>1 December</strong>
-          <span>ACT, 3D modelling &amp; Python ↗</span>
-        </a>
-        <a class="research-day-link" href="#dec-2">
-          <span>02 · Pipeline planning</span>
-          <strong>2 December</strong>
-          <span>Research discussion &amp; prototyping ↗</span>
-        </a>
-        <a class="research-day-link" href="#dec-3">
-          <span>03 · Pipeline improvements</span>
-          <strong>3 December</strong>
-          <span>Data, training &amp; refinement ↗</span>
-        </a>
-        <a class="research-day-link" href="#dec-4">
-          <span>04 · Robot perception</span>
-          <strong>4 December</strong>
-          <span>YOLO &amp; waypoints ↗</span>
-        </a>
-      </div>
-    </nav>
-
-    <div class="wrap page-layout">
+    <div class="wrap research-content">
       <article class="article-content">
-        <section class="research-day" id="dec-1">
-          <p class="eyebrow">Research day · 1 December</p>
-          <h2>Research <em>foundations</em></h2>
+        <details class="research-day" id="dec-1" open>
+          <summary class="research-day-summary">
+            <span class="research-day-date">Research day · 1 December</span>
+            <span class="research-day-title">Research <em>foundations</em></span>
+          </summary>
           <p>The team explored imitation learning and ACT alongside practical workshop concepts: 3D modelling, additive manufacturing, and reproducible Python environments.</p>
         <section id="act">
           <p class="eyebrow">01 · Imitation learning</p>
@@ -197,11 +173,13 @@
             <li><strong>Development best practice:</strong> use an isolated environment to keep project dependencies predictable.</li>
           </ol>
         </section>
-        </section>
+        </details>
 
-        <section class="research-day" id="dec-2">
-          <p class="eyebrow">Research day · 2 December</p>
-          <h2>From research to <em>pipeline planning</em></h2>
+        <details class="research-day" id="dec-2">
+          <summary class="research-day-summary">
+            <span class="research-day-date">Research day · 2 December</span>
+            <span class="research-day-title">From research to <em>pipeline planning</em></span>
+          </summary>
           <p>The team was introduced to the AI data pipeline and shared research information, connecting the ACT method to the wider process of collecting and preparing robot-learning data.</p>
           <h3>Planning the physical setup</h3>
           <p>Alongside the discussion, the group considered how to transport the robotic-arm setup. The notes record early prototyping and laser-cutting materials for that setup.</p>
@@ -209,11 +187,13 @@
             <p><strong>Why it matters:</strong> a learning pipeline depends on both useful demonstrations and a practical robot setup. Data collection, storage, and preparation all need to fit the way the team operates the hardware.</p>
           </div>
           <p class="subtle">Based on the 2 December research discussion and project notes.</p>
-        </section>
+        </details>
 
-        <section class="research-day" id="dec-3">
-          <p class="eyebrow">Research day · 3 December</p>
-          <h2>Improving the robot-learning <em>pipeline</em></h2>
+        <details class="research-day" id="dec-3">
+          <summary class="research-day-summary">
+            <span class="research-day-date">Research day · 3 December</span>
+            <span class="research-day-title">Improving the robot-learning <em>pipeline</em></span>
+          </summary>
           <p>The team mapped the steps from demonstration to deployment and considered ways to make the training data and action predictions more useful.</p>
           <section id="pipeline">
             <p class="eyebrow">Data to deployment</p>
@@ -252,11 +232,13 @@
               </div>
             </div>
           </section>
-        </section>
+        </details>
 
-        <section class="research-day" id="dec-4">
-          <p class="eyebrow">Research day · 4 December</p>
-          <h2>Perception &amp; <em>motion planning</em></h2>
+        <details class="research-day" id="dec-4">
+          <summary class="research-day-summary">
+            <span class="research-day-date">Research day · 4 December</span>
+            <span class="research-day-title">Perception &amp; <em>motion planning</em></span>
+          </summary>
           <p>These notes introduce YOLO as an object-detection approach and waypoints as checkpoints for guiding a robot through a route.</p>
 
           <section id="yolo">
@@ -289,28 +271,10 @@
               <li><strong>Execute and refine:</strong> monitor waypoint status and adjust coordinates or add intermediate points if the motion does not match the intended route.</li>
             </ol>
           </section>
-        </section>
+        </details>
 
         <p><a class="back-link" href="minutes.html">See how these topics came up in the meeting notes ↗</a></p>
       </article>
-
-      <nav class="toc" aria-label="On this page">
-        <h2>Research days</h2>
-        <a href="#dec-1">1 December · ACT &amp; foundations</a>
-        <a href="#dec-2">2 December · Pipeline planning</a>
-        <a href="#dec-3">3 December · Pipeline improvements</a>
-        <a href="#dec-4">4 December · YOLO &amp; waypoints</a>
-        <h2 style="margin-top: 20px">Topics · 1 December</h2>
-        <a href="#act">Action Chunking (ACT)</a>
-        <a href="#act-limitations">ACT limitations</a>
-        <a href="#making">3D modelling &amp; printing</a>
-        <a href="#python">Python environments</a>
-        <h2 style="margin-top: 20px">Topics · 3 December</h2>
-        <a href="#pipeline">Robot data pipeline</a>
-        <h2 style="margin-top: 20px">Topics · 4 December</h2>
-        <a href="#yolo">YOLO object detection</a>
-        <a href="#waypoints">Robot waypoints</a>
-      </nav>
     </div>
   </main>
 

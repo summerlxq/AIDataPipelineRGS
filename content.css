@@ -97,23 +97,6 @@ h1, h2, h3, p { margin-top: 0; }
 }
 .page-hero h1 em, .article-content h2 em { color: var(--green); font-weight: 400; }
 .page-lead { max-width: 720px; margin-bottom: 0; color: #53615b; font-size: 17px; }
-.day-index { padding-top: 30px; }
-.day-index h2 { margin-bottom: 16px; color: var(--muted); font: 700 10px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
-.research-day-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.research-day-link {
-  display: flex;
-  min-height: 120px;
-  flex-direction: column;
-  padding: 17px;
-  border: 1px solid var(--line);
-  background: var(--white);
-  text-decoration: none;
-  transition: border-color .2s ease, transform .2s ease;
-}
-.research-day-link:hover { transform: translateY(-3px); border-color: #9baa8f; }
-.research-day-link span:first-child { margin-bottom: 12px; color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-.research-day-link strong { margin-bottom: 5px; font: 400 20px/1.2 var(--serif); }
-.research-day-link span:last-child { margin-top: auto; color: var(--muted); font-size: 11px; }
 .page-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 220px;
@@ -125,9 +108,52 @@ h1, h2, h3, p { margin-top: 0; }
 .article-content { min-width: 0; }
 .article-content section { padding: 0 0 43px; margin: 0 0 40px; border-bottom: 1px solid var(--line); scroll-margin-top: 24px; }
 .article-content section:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
-.article-content > .research-day { padding: 0 0 43px; margin: 0 0 40px; border-bottom: 1px solid var(--line); scroll-margin-top: 24px; }
-.article-content > .research-day:last-of-type { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
-.research-day > h2 { margin-bottom: 12px; }
+.research-content { padding-top: 48px; padding-bottom: 88px; }
+.research-day {
+  margin-bottom: 14px;
+  padding: 19px 22px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  scroll-margin-top: 24px;
+}
+.research-day-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 6px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+.research-day-summary::-webkit-details-marker { display: none; }
+.research-day-summary::marker { content: ""; }
+.research-day-date {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2px;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.research-day-date::before { width: 24px; height: 1px; background: currentColor; content: ""; }
+.research-day-title { font: 400 clamp(23px, 3vw, 31px)/1.2 var(--serif); letter-spacing: -.025em; }
+.research-day-title em { color: var(--green); font-weight: 400; }
+.research-day-summary::after {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--green);
+  content: "+";
+  font: 22px/1 var(--sans);
+}
+.research-day[open] > .research-day-summary { padding-bottom: 15px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+.research-day[open] > .research-day-summary::after { content: "−"; }
 .article-content h2 { margin-bottom: 17px; font: 400 clamp(29px, 3.2vw, 38px)/1.14 var(--serif); letter-spacing: -.035em; }
 .article-content h3 { margin: 27px 0 10px; font: 400 23px/1.2 var(--serif); }
 .article-content h4 { margin: 21px 0 8px; color: var(--green); font-size: 13px; letter-spacing: .04em; }
@@ -230,7 +256,6 @@ h1, h2, h3, p { margin-top: 0; }
   .page-layout { grid-template-columns: minmax(0, 1fr) 190px; gap: 30px; }
   .meeting { grid-template-columns: 105px minmax(0, 1fr); gap: 16px; padding: 19px; }
   .app-gallery { grid-template-columns: repeat(2, 1fr); }
-  .research-day-links { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 620px) {
   .wrap { width: min(100% - 36px, 480px); }
@@ -241,8 +266,9 @@ h1, h2, h3, p { margin-top: 0; }
   .page-hero { padding: 48px 0 32px; }
   .page-hero h1 { font-size: clamp(43px, 12vw, 58px); }
   .page-lead { font-size: 15px; }
-  .research-day-links { gap: 9px; }
-  .research-day-link { min-height: 112px; padding: 14px; }
+  .research-content { padding-top: 30px; padding-bottom: 60px; }
+  .research-day { padding: 16px; }
+  .research-day-title { font-size: 23px; }
   .page-layout { grid-template-columns: 1fr; gap: 28px; padding-top: 30px; padding-bottom: 60px; }
   .toc { position: static; grid-row: 1; }
   .data-grid { grid-template-columns: 1fr; }
