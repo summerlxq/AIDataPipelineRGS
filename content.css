@@ -105,6 +105,9 @@ h1, h2, h3, p { margin-top: 0; }
   padding-top: 48px;
   padding-bottom: 88px;
 }
+.project-page {
+  grid-template-columns: minmax(0, 1fr);
+}
 .article-content { min-width: 0; }
 .article-content section { padding: 0 0 43px; margin: 0 0 40px; border-bottom: 1px solid var(--line); scroll-margin-top: 24px; }
 .article-content section:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
