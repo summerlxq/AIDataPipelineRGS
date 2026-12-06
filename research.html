@@ -31,12 +31,42 @@
       <div class="wrap">
         <p class="eyebrow">Research notebook</p>
         <h1>Ideas, methods &amp; <em>the details.</em></h1>
-        <p class="page-lead">Research notes collected by the team: the ACT imitation-learning method, the making process behind 3D-printed parts, and how Python environments keep project dependencies consistent.</p>
+        <p class="page-lead">A dated record of the ideas, methods, and practical details explored by the team, from ACT and the data pipeline to object detection and robot waypoints.</p>
       </div>
     </header>
 
+    <nav class="wrap day-index" aria-label="Research days">
+      <h2>Browse by day</h2>
+      <div class="research-day-links">
+        <a class="research-day-link" href="#dec-1">
+          <span>01 · Research foundations</span>
+          <strong>1 December</strong>
+          <span>ACT, 3D modelling &amp; Python ↗</span>
+        </a>
+        <a class="research-day-link" href="#dec-2">
+          <span>02 · Pipeline planning</span>
+          <strong>2 December</strong>
+          <span>Research discussion &amp; prototyping ↗</span>
+        </a>
+        <a class="research-day-link" href="#dec-3">
+          <span>03 · Pipeline improvements</span>
+          <strong>3 December</strong>
+          <span>Data, training &amp; refinement ↗</span>
+        </a>
+        <a class="research-day-link" href="#dec-4">
+          <span>04 · Robot perception</span>
+          <strong>4 December</strong>
+          <span>YOLO &amp; waypoints ↗</span>
+        </a>
+      </div>
+    </nav>
+
     <div class="wrap page-layout">
       <article class="article-content">
+        <section class="research-day" id="dec-1">
+          <p class="eyebrow">Research day · 1 December</p>
+          <h2>Research <em>foundations</em></h2>
+          <p>The team explored imitation learning and ACT alongside practical workshop concepts: 3D modelling, additive manufacturing, and reproducible Python environments.</p>
         <section id="act">
           <p class="eyebrow">01 · Imitation learning</p>
           <h2>Action Chunking with <em>Transformers</em></h2>
@@ -107,44 +137,6 @@
           </ul>
         </section>
 
-        <section id="pipeline">
-          <p class="eyebrow">02 · Data to deployment</p>
-          <h2>A robot-learning <em>pipeline</em></h2>
-          <p>The team’s pipeline notes connect teleoperated demonstrations to model training, robot deployment, and a feedback loop. This is a working overview of the intended process, not a claim that every stage is already implemented.</p>
-          <figure class="pipeline-diagram">
-            <img src="assets/images/data_pipeline.jpg" alt="Diagram showing robot demonstrations becoming organized and preprocessed data, then an ACT or future VLA model, deployment, and evaluation feedback">
-            <figcaption>Project data-pipeline sketch, including the current ACT direction and possible future VLA work.</figcaption>
-          </figure>
-          <ol>
-            <li><strong>Collect demonstrations:</strong> teleoperate a leader arm while recording synchronized camera images, joint positions, and gripper state. Language descriptions may also be useful for future VLA training.</li>
-            <li><strong>Organize episodes:</strong> structure the collected experience for storage and reuse. The notes mention HDF5 and RLDS formats.</li>
-            <li><strong>Process data:</strong> normalize values, resize images consistently, and chunk actions into sequences for training.</li>
-            <li><strong>Train a model:</strong> the current research focus is an ACT policy using a CVAE and Transformer; VLA training is a possible future direction for language-conditioned tasks.</li>
-            <li><strong>Deploy and evaluate:</strong> run the trained policy on the robot, measure task outcomes, and review unsuccessful attempts.</li>
-            <li><strong>Refine:</strong> collect targeted demonstrations for failure cases, add them to the dataset, and retrain and evaluate the policy.</li>
-          </ol>
-
-          <h3>Ideas for improving the pipeline</h3>
-          <div class="data-grid">
-            <div class="data-card">
-              <h3>Diversify demonstrations</h3>
-              <p>Vary object shapes, sizes, positions, orientations, and environmental conditions to make the training data more representative.</p>
-            </div>
-            <div class="data-card">
-              <h3>Adapt action chunks</h3>
-              <p>Explore changing chunk length to suit the task, with shorter chunks where more responsive or precise control is needed.</p>
-            </div>
-            <div class="data-card">
-              <h3>Compare chunk sizes</h3>
-              <p>Test different fixed chunk lengths and compare task performance to balance planning distance and control precision.</p>
-            </div>
-            <div class="data-card">
-              <h3>Learn from failures</h3>
-              <p>Identify repeated failure cases, collect additional demonstrations for those situations, then retrain and evaluate the policy.</p>
-            </div>
-          </div>
-        </section>
-
         <section id="making">
           <p class="eyebrow">03 · Workshop concepts</p>
           <h2>3D modelling &amp; <em>printing</em></h2>
@@ -205,17 +197,119 @@
             <li><strong>Development best practice:</strong> use an isolated environment to keep project dependencies predictable.</li>
           </ol>
         </section>
+        </section>
+
+        <section class="research-day" id="dec-2">
+          <p class="eyebrow">Research day · 2 December</p>
+          <h2>From research to <em>pipeline planning</em></h2>
+          <p>The team was introduced to the AI data pipeline and shared research information, connecting the ACT method to the wider process of collecting and preparing robot-learning data.</p>
+          <h3>Planning the physical setup</h3>
+          <p>Alongside the discussion, the group considered how to transport the robotic-arm setup. The notes record early prototyping and laser-cutting materials for that setup.</p>
+          <div class="callout">
+            <p><strong>Why it matters:</strong> a learning pipeline depends on both useful demonstrations and a practical robot setup. Data collection, storage, and preparation all need to fit the way the team operates the hardware.</p>
+          </div>
+          <p class="subtle">Based on the 2 December research discussion and project notes.</p>
+        </section>
+
+        <section class="research-day" id="dec-3">
+          <p class="eyebrow">Research day · 3 December</p>
+          <h2>Improving the robot-learning <em>pipeline</em></h2>
+          <p>The team mapped the steps from demonstration to deployment and considered ways to make the training data and action predictions more useful.</p>
+          <section id="pipeline">
+            <p class="eyebrow">Data to deployment</p>
+            <h2>A robot-learning <em>pipeline</em></h2>
+            <p>The team’s pipeline notes connect teleoperated demonstrations to model training, robot deployment, and a feedback loop. This is a working overview of the intended process, not a claim that every stage is already implemented.</p>
+            <figure class="pipeline-diagram">
+              <img src="assets/images/data_pipeline.jpg" alt="Diagram showing robot demonstrations becoming organized and preprocessed data, then an ACT or future VLA model, deployment, and evaluation feedback">
+              <figcaption>Project data-pipeline sketch, including the current ACT direction and possible future VLA work.</figcaption>
+            </figure>
+            <ol>
+              <li><strong>Collect demonstrations:</strong> teleoperate a leader arm while recording synchronized camera images, joint positions, and gripper state. Language descriptions may also be useful for future VLA training.</li>
+              <li><strong>Organize episodes:</strong> structure the collected experience for storage and reuse. The notes mention HDF5 and RLDS formats.</li>
+              <li><strong>Process data:</strong> normalize values, resize images consistently, and chunk actions into sequences for training.</li>
+              <li><strong>Train a model:</strong> the current research focus is an ACT policy using a CVAE and Transformer; VLA training is a possible future direction for language-conditioned tasks.</li>
+              <li><strong>Deploy and evaluate:</strong> run the trained policy on the robot, measure task outcomes, and review unsuccessful attempts.</li>
+              <li><strong>Refine:</strong> collect targeted demonstrations for failure cases, add them to the dataset, and retrain and evaluate the policy.</li>
+            </ol>
+
+            <h3>Ideas for improving the pipeline</h3>
+            <div class="data-grid">
+              <div class="data-card">
+                <h3>Diversify demonstrations</h3>
+                <p>Vary object shapes, sizes, positions, orientations, and environmental conditions to make the training data more representative.</p>
+              </div>
+              <div class="data-card">
+                <h3>Adapt action chunks</h3>
+                <p>Explore changing chunk length to suit the task, with shorter chunks where more responsive or precise control is needed.</p>
+              </div>
+              <div class="data-card">
+                <h3>Compare chunk sizes</h3>
+                <p>Test different fixed chunk lengths and compare task performance to balance planning distance and control precision.</p>
+              </div>
+              <div class="data-card">
+                <h3>Learn from failures</h3>
+                <p>Identify repeated failure cases, collect additional demonstrations for those situations, then retrain and evaluate the policy.</p>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="research-day" id="dec-4">
+          <p class="eyebrow">Research day · 4 December</p>
+          <h2>Perception &amp; <em>motion planning</em></h2>
+          <p>These notes introduce YOLO as an object-detection approach and waypoints as checkpoints for guiding a robot through a route.</p>
+
+          <section id="yolo">
+            <p class="eyebrow">Object detection</p>
+            <h2>YOLO: You Only Look <em>Once</em></h2>
+            <p>YOLO detects objects by processing an image in one pass through a neural network, predicting both bounding boxes and the likely object classes. The notes compare this to recognizing several things in a room at a glance.</p>
+            <h3>How detection works</h3>
+            <ol>
+              <li><strong>Resize the image:</strong> the example workflow resizes an image to 448 × 448 pixels so each image has a consistent input size.</li>
+              <li><strong>Divide it into a grid:</strong> the image is covered by a grid, and the cell containing an object's centre is responsible for predicting it.</li>
+              <li><strong>Predict boxes and classes:</strong> cells estimate bounding boxes, confidence, how well each box fits, and the likely object category.</li>
+              <li><strong>Remove duplicate guesses:</strong> non-maximum suppression keeps the strongest overlapping prediction and removes duplicates.</li>
+              <li><strong>Keep confident detections:</strong> predictions below the confidence threshold are discarded.</li>
+            </ol>
+            <h3>Neural network &amp; learning</h3>
+            <p>The network described in these notes uses 24 convolutional layers followed by two fully connected layers. Earlier layers detect simple visual patterns such as edges and colours; later layers combine those features to recognize objects.</p>
+            <p>Convolutional layers apply filters (also called kernels) across an image to find patterns wherever they appear. YOLO is first pretrained on labelled images, then trained for detection using images with ground-truth boxes. A loss function measures prediction errors so the network can adjust its parameters during training.</p>
+          </section>
+
+          <section id="waypoints">
+            <p class="eyebrow">Robot movement</p>
+            <h2>Guiding a robot with <em>waypoints</em></h2>
+            <p>A waypoint is a location or pose that a robot moves to, passes through, or pauses at along a route. It can describe position (<code>x, y, z</code>) and orientation (pitch, roll, and yaw), or mark a place where the robot performs a task.</p>
+            <h3>Waypoint workflow</h3>
+            <ol>
+              <li><strong>Set up the workspace:</strong> establish the environment and use cameras or other sensors to help identify obstacles; a consistent setup can make planning easier.</li>
+              <li><strong>Define waypoints:</strong> enter coordinates manually, select points on a digital map, or move the robot to a position and save it.</li>
+              <li><strong>Sequence the route:</strong> connect the points, choosing whether the robot stops at each one or blends them into a continuous motion. Tasks such as picking up or placing an object can be attached to a waypoint.</li>
+              <li><strong>Plan the trajectory:</strong> calculate a path or joint trajectory between points, with sensors potentially helping the robot pause or reroute around unexpected obstacles.</li>
+              <li><strong>Execute and refine:</strong> monitor waypoint status and adjust coordinates or add intermediate points if the motion does not match the intended route.</li>
+            </ol>
+          </section>
+        </section>
 
         <p><a class="back-link" href="minutes.html">See how these topics came up in the meeting notes ↗</a></p>
       </article>
 
       <nav class="toc" aria-label="On this page">
-        <h2>On this page</h2>
+        <h2>Research days</h2>
+        <a href="#dec-1">1 December · ACT &amp; foundations</a>
+        <a href="#dec-2">2 December · Pipeline planning</a>
+        <a href="#dec-3">3 December · Pipeline improvements</a>
+        <a href="#dec-4">4 December · YOLO &amp; waypoints</a>
+        <h2 style="margin-top: 20px">Topics · 1 December</h2>
         <a href="#act">Action Chunking (ACT)</a>
         <a href="#act-limitations">ACT limitations</a>
-        <a href="#pipeline">Robot data pipeline</a>
         <a href="#making">3D modelling &amp; printing</a>
         <a href="#python">Python environments</a>
+        <h2 style="margin-top: 20px">Topics · 3 December</h2>
+        <a href="#pipeline">Robot data pipeline</a>
+        <h2 style="margin-top: 20px">Topics · 4 December</h2>
+        <a href="#yolo">YOLO object detection</a>
+        <a href="#waypoints">Robot waypoints</a>
       </nav>
     </div>
   </main>
