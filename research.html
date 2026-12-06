@@ -30,8 +30,8 @@
     <header class="page-hero">
       <div class="wrap">
         <p class="eyebrow">Research notebook</p>
-        <h1>Ideas, methods &amp; <em>the details.</em></h1>
-        <p class="page-lead">A dated record of the ideas, methods, and practical details explored by the team, from ACT and the data pipeline to object detection and robot waypoints.</p>
+        <h1>What we learnt</h1>
+        <p class="page-lead">A dated record of the research done</p>
       </div>
     </header>
 
@@ -40,12 +40,11 @@
         <details class="research-day" id="dec-1" open>
           <summary class="research-day-summary">
             <span class="research-day-date">Research day · 1 December</span>
-            <span class="research-day-title">Research <em>foundations</em></span>
+            <span class="research-day-title">Foundations</span>
           </summary>
-          <p>The team explored imitation learning and ACT alongside practical workshop concepts: 3D modelling, additive manufacturing, and reproducible Python environments.</p>
         <section id="act">
           <p class="eyebrow">01 · Imitation learning</p>
-          <h2>Action Chunking with <em>Transformers</em></h2>
+          <h2>Action Chunking with Transformers</h2>
           <p>Action Chunking with Transformers (ACT) is an end-to-end imitation-learning algorithm for high-precision visual control. It is designed to address compounding error and non-Markovian confounders, where future states depend not only on the current state but also on past history.</p>
           <p>The notes describe ACT with ALOHA, a low-cost, open-source bimanual teleoperation system. Its key idea is to predict a sequence of actions instead of a single next action; the teleoperation hardware is described as costing under $20,000, and the system can operate with around 10 minutes of demonstration data.</p>
 
@@ -96,11 +95,8 @@
 
           <h3>Real-time inference</h3>
           <p>At test time, the CVAE encoder is discarded and the latent style variable is set to zero (the prior mean). The decoder processes live camera frames and joint positions; the notes report about 0.01 seconds per query on an NVIDIA RTX 2080 Ti GPU.</p>
-        </section>
 
-        <section id="act-limitations">
-          <p class="eyebrow">ACT · Considerations</p>
-          <h2>Known <em>limitations</em></h2>
+          <h3>Known limitations</h3>
           <ul>
             <li><strong>Needs clean demonstrations:</strong> typically around 50 or more per task; inconsistent or jerky demonstrations can be learned by the robot.</li>
             <li><strong>One task, one policy:</strong> a standard ACT policy learns one specific job. It does not understand language instructions such as “now pick up the red block,” and it does not transfer skills to new tasks without retraining.</li>
@@ -114,8 +110,8 @@
         </section>
 
         <section id="making">
-          <p class="eyebrow">03 · Workshop concepts</p>
-          <h2>3D modelling &amp; <em>printing</em></h2>
+          <p class="eyebrow">02 · 3D modelling</p>
+          <h2>3D modelling</h2>
           <p>3D modelling is the process of creating a digital representation of an object, character, or scene with specialized software, often to turn an idea into a tangible product. It is used in areas including healthcare (such as prosthetics), entertainment (visual effects), architecture (interior design), and manufacturing (product design).</p>
           <h3>From model to physical object</h3>
           <p>3D printing, also called additive manufacturing, creates a physical object from a digital model by building it layer by layer. The process depends on a 3D model and generally includes:</p>
@@ -160,8 +156,8 @@
         </section>
 
         <section id="python">
-          <p class="eyebrow">04 · Development practice</p>
-          <h2>A consistent Python <em>environment</em></h2>
+          <p class="eyebrow">03 · Development practice</p>
+          <h2>A consistent Python environment</h2>
           <p>A consistent Python environment can be created with a virtual environment: an isolated workspace for installing and managing dependencies for one project without affecting the global Python environment. It creates a “bubble” so project changes do not interfere with other projects.</p>
           <h3>Why use a virtual environment?</h3>
           <ol>
@@ -175,30 +171,13 @@
         </section>
         </details>
 
-        <details class="research-day" id="dec-2">
-          <summary class="research-day-summary">
-            <span class="research-day-date">Research day · 2 December</span>
-            <span class="research-day-title">From research to <em>pipeline planning</em></span>
-          </summary>
-          <p>The team was introduced to the AI data pipeline and shared research information, connecting the ACT method to the wider process of collecting and preparing robot-learning data.</p>
-          <h3>Planning the physical setup</h3>
-          <p>Alongside the discussion, the group considered how to transport the robotic-arm setup. The notes record early prototyping and laser-cutting materials for that setup.</p>
-          <div class="callout">
-            <p><strong>Why it matters:</strong> a learning pipeline depends on both useful demonstrations and a practical robot setup. Data collection, storage, and preparation all need to fit the way the team operates the hardware.</p>
-          </div>
-          <p class="subtle">Based on the 2 December research discussion and project notes.</p>
-        </details>
-
         <details class="research-day" id="dec-3">
           <summary class="research-day-summary">
             <span class="research-day-date">Research day · 3 December</span>
-            <span class="research-day-title">Improving the robot-learning <em>pipeline</em></span>
+            <span class="research-day-title">Improving the robot-learning pipeline</span>
           </summary>
-          <p>The team mapped the steps from demonstration to deployment and considered ways to make the training data and action predictions more useful.</p>
           <section id="pipeline">
-            <p class="eyebrow">Data to deployment</p>
-            <h2>A robot-learning <em>pipeline</em></h2>
-            <p>The team’s pipeline notes connect teleoperated demonstrations to model training, robot deployment, and a feedback loop. This is a working overview of the intended process, not a claim that every stage is already implemented.</p>
+            <h2>A robot-learning pipeline</h2>
             <figure class="pipeline-diagram">
               <img src="assets/images/data_pipeline.jpg" alt="Diagram showing robot demonstrations becoming organized and preprocessed data, then an ACT or future VLA model, deployment, and evaluation feedback">
               <figcaption>Project data-pipeline sketch, including the current ACT direction and possible future VLA work.</figcaption>
@@ -237,7 +216,7 @@
         <details class="research-day" id="dec-4">
           <summary class="research-day-summary">
             <span class="research-day-date">Research day · 4 December</span>
-            <span class="research-day-title">Perception &amp; <em>motion planning</em></span>
+            <span class="research-day-title">Perception &amp; motion planning</span>
           </summary>
           <p>These notes introduce YOLO as an object-detection approach and waypoints as checkpoints for guiding a robot through a route.</p>
 
