@@ -93,7 +93,7 @@
     }
     .nav-links .nav-cta:hover { border-color: var(--green); }
 
-    .hero { padding: 76px 0 74px; }
+    .hero { padding: 66px 0 70px; }
     .hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(360px, .92fr);
@@ -214,7 +214,7 @@
     .section-intro { max-width: 370px; margin-bottom: 3px; color: var(--muted); font-size: 14px; }
     .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
     .work-card {
-      min-height: 258px;
+      min-height: 208px;
       display: flex;
       flex-direction: column;
       padding: 24px;
@@ -228,20 +228,8 @@
       border-color: #9baa8f;
       box-shadow: 0 12px 30px rgba(27, 48, 39, .07);
     }
-    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 38px; }
-    .card-index { color: #7d8981; font: 14px var(--serif); }
-    .card-icon {
-      width: 35px;
-      height: 35px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      color: var(--green);
-      font-size: 16px;
-    }
     .work-card h3 { margin-bottom: 9px; font: 400 24px/1.2 var(--serif); letter-spacing: -.02em; }
-    .work-card p { margin-bottom: 24px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .work-card p { margin-bottom: 18px; color: var(--muted); font-size: 13px; line-height: 1.65; }
     .card-link { display: flex; justify-content: space-between; align-items: center; margin-top: auto; color: var(--green); font-size: 12px; font-weight: 700; }
     .card-link span { font-size: 18px; transition: transform .2s ease; }
     .work-card:hover .card-link span { transform: translate(3px, -2px); }
@@ -350,7 +338,6 @@
       .section-intro { margin-top: 13px; }
       .work-grid { grid-template-columns: 1fr; }
       .work-card, .work-card:last-child { grid-column: auto; min-height: 220px; }
-      .card-top { margin-bottom: 27px; }
       .pipeline { padding: 63px 0; }
       .pipeline .section-heading { margin-bottom: 33px; }
       .steps { grid-template-columns: 1fr 1fr; column-gap: 22px; }
@@ -391,27 +378,14 @@
         <div>
           <p class="eyebrow">RDP · 2026</p>
           <h1>NERO Robotic Arm</h1>
-          <p class="hero-copy">AI Data Pipeline: Following the journey from human demonstrations to robot action.</p>
+          <p class="hero-copy">A student research project exploring how robot demonstrations become learned actions.</p>
           <div class="hero-actions">
-            <a class="button" href="#work">Explore the journal <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="minutes.html">Read the latest notes</a>
+            <a class="button" href="#work">Explore the project <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="hero-visual">
           <img src="assets/images/IMG_1126.jpeg" alt="A 3D printer in the workshop producing a prototype part" fetchpriority="high">
-          <div class="image-caption">
-            <span>IN THE WORKSHOP</span>
-            <span>Ideas take shape.</span>
-          </div>
         </div>
-      </div>
-    </section>
-
-    <section class="facts" aria-label="Project themes">
-      <div class="wrap facts-grid">
-        <div class="fact"><span class="fact-number">01</span><span class="fact-label">Imitation learning &amp; ACT</span></div>
-        <div class="fact"><span class="fact-number">02</span><span class="fact-label">Robot data, from capture to cleanup</span></div>
-        <div class="fact"><span class="fact-number">03</span><span class="fact-label">Build, test, learn, repeat</span></div>
       </div>
     </section>
 
@@ -419,81 +393,27 @@
       <div class="wrap">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">The project journal</p>
-            <h2>Research meets <em>real-world making.</em></h2>
+            <p class="eyebrow">Explore</p>
+            <h2>The project, <em>at a glance.</em></h2>
+          </div>
         </div>
         <div class="work-grid">
           <a class="work-card" href="research.html#act">
-            <div class="card-top"><span class="card-index">01 / RESEARCH</span><span class="card-icon" aria-hidden="true">⌁</span></div>
-            <h3>Imitation learning</h3>
-            <p>How Action Chunking with Transformers learns from demonstrations—and where the approach has limits.</p>
-            <span class="card-link">Explore ACT notes <span aria-hidden="true">↗</span></span>
+            <h3>What we learnt</h3>
+            <p>Research on imitation learning, ACT, and making the robot hardware.</p>
+            <span class="card-link">Read the research <span aria-hidden="true">↗</span></span>
           </a>
           <a class="work-card" href="project.html">
-            <div class="card-top"><span class="card-index">02 / PROTOTYPING</span><span class="card-icon" aria-hidden="true">⌘</span></div>
-            <h3>From data to policy</h3>
-            <p>Follow the working notes around the ACT application and the pipeline behind a learned robot policy.</p>
-            <span class="card-link">Explore the app notes <span aria-hidden="true">↗</span></span>
+            <h3>Results</h3>
+            <p>See the interactive ACT app and the project prototypes.</p>
+            <span class="card-link">View the results <span aria-hidden="true">↗</span></span>
           </a>
-          <a class="work-card" href="research.html#making">
-            <div class="card-top"><span class="card-index">03 / WORKSHOP</span><span class="card-icon" aria-hidden="true">◌</span></div>
-            <h3>Making the hardware</h3>
-            <p>Explore the 3D design and fabrication concepts supporting the physical side of the project.</p>
-            <span class="card-link">Explore making notes <span aria-hidden="true">↗</span></span>
+          <a class="work-card" href="minutes.html">
+            <h3>Programme overview</h3>
+            <p>Follow the team's progress and weekly project notes.</p>
+            <span class="card-link">Read the programme notes <span aria-hidden="true">↗</span></span>
           </a>
         </div>
-      </div>
-    </section>
-
-    <section class="pipeline" id="approach">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">The learning loop</p>
-            <h2>From demonstration to <em>decision.</em></h2>
-          </div>
-          <p class="section-intro">A simple view of the data journey at the heart of imitation learning.</p>
-        </div>
-        <div class="steps">
-          <article class="step"><span class="step-number">01</span><h3>Demonstrate</h3><p>A person guides the robot through a task.</p></article>
-          <article class="step"><span class="step-number">02</span><h3>Prepare data</h3><p>Observations and actions become training examples.</p></article>
-          <article class="step"><span class="step-number">03</span><h3>Train a policy</h3><p>A model learns patterns from the demonstrations.</p></article>
-          <article class="step"><span class="step-number">04</span><h3>Evaluate</h3><p>Test the policy, inspect results, and improve.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="field-notes">
-      <div class="wrap journal">
-        <div class="section-heading">
-          <p class="eyebrow">From the lab notebook</p>
-          <h2>Small steps.<br><em>Real progress.</em></h2>
-          <p class="section-intro">A running record of the discussions, research, and hands-on work behind the project.</p>
-        </div>
-        <div class="journal-entry">
-          <a class="entry" href="minutes.html#dec-3">
-            <span class="entry-date">03 DEC 2026</span>
-            <span class="entry-title">Teleoperation, ACT, and a new setup</span>
-            <span class="entry-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="entry" href="minutes.html#dec-2">
-            <span class="entry-date">02 DEC 2026</span>
-            <span class="entry-title">Prototyping the robot arm setup</span>
-            <span class="entry-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="entry" href="minutes.html#dec-1">
-            <span class="entry-date">01 DEC 2026</span>
-            <span class="entry-title">From 3D modelling to robot demonstrations</span>
-            <span class="entry-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="closing">
-      <div class="wrap closing-panel">
-        <p>Curious about the details?<br>Start with the research behind ACT.</p>
-        <a class="button" href="research.html#act">Read the research notes <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
