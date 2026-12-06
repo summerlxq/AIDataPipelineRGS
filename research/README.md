@@ -56,48 +56,6 @@ How it works
 - Averages out multiple valid ways to do something. It uses a CVAE to handle different demonstration styles, but at test time the latent variable is typically set to zero, so you get one "typical" behavior rather than a choice.
 - Embodiment-specific. Data is tied to a particular robot, its joint space, and its camera setup. Demos from one arm don't easily transfer to another.
 
-## data pipeline
-![data pipeline process](../assets/images/data-pipeline.jpg)
-1. data collection
-- teleoperation
-  - leader arm: controlled by humans
-  - follower arm: robot arm that copies action by human
-- synchronized data
-  - RGBD images: what the robot sees
-  - joint positions & gripper state: how the robot is moving (eg. angle of joint)
-  - for VLA: language annotations (words describing what is happening)
-
-2. data organization
-- HDFS: format storing large amounts of structured data, like images
-- RLDS: format for organizing robot-learning experiences into steps
-
-3. data processing
-- normalize: adjust to consistent scale
-- resize: adjust image to consistent size
-- *CHUNK*: allows robot to predict whole sequences
-
-4. model training
-- current: ACT policy (CVAE + transformer)
-  - learns patterns
-  - predicts action chunks
-  - CVAE: predicts different ways to perform an action
-- future: VLA training
-  - follows language based instructions
-
-5. deployment
-- put trained AI model into robot
-- robot processes information
-- robot uses learnt information to carry out task
-
-6. feedback & refinement
-
-### improvements
-| step | improvements | explanation | benefits |
-| --- | --- | --- | --- |
-| data collection | collect more diverse demonstrations | objects of different shapes & sizes vary positions & orientations vary environmental positions | less need to recollect data when environments change better recognition of different objects in different environments |
-| data processing | adaptive action chunking | instead of using the same chunk size for every situation, the robot could use different chunk sizes depending on the task | more responsive greater precision during movements that require specificity |
-| data processing | optimise action chunk size | experiment with different action chunk sizes & compare their performances too few actions may be inefficient too many actions may confuse the robot | balance between planning and efficiency |
-| refinement | use failure-based data collection  | introduce a feedback loop when a robot fails repeatedly at a particular task deploy trained model identify unsuccessful tasks collect additional demonstrations of difficult situations add to training dataset retrain & evaluate ACT model | less time wasted collecting data more targeted training better performance |
 
 ## 3D modelling
 what is 3d modelling?
@@ -199,6 +157,147 @@ why is a virtual environment needed?
 
 6. best practice for development
 
+# 3 dec
+## improvements to AI data pipeline
+![data pipeline process](../assets/images/data-pipeline.jpg)
+1. data collection
+- teleoperation
+  - leader arm: controlled by humans
+  - follower arm: robot arm that copies action by human
+- synchronized data
+  - RGBD images: what the robot sees
+  - joint positions & gripper state: how the robot is moving (eg. angle of joint)
+  - for VLA: language annotations (words describing what is happening)
+
+2. data organization
+- HDFS: format storing large amounts of structured data, like images
+- RLDS: format for organizing robot-learning experiences into steps
+
+3. data processing
+- normalize: adjust to consistent scale
+- resize: adjust image to consistent size
+- *CHUNK*: allows robot to predict whole sequences
+
+4. model training
+- current: ACT policy (CVAE + transformer)
+  - learns patterns
+  - predicts action chunks
+  - CVAE: predicts different ways to perform an action
+- future: VLA training
+  - follows language based instructions
+
+5. deployment
+- put trained AI model into robot
+- robot processes information
+- robot uses learnt information to carry out task
+
+6. feedback & refinement
+
+### improvements
+| step | improvements | explanation | benefits |
+| --- | --- | --- | --- |
+| data collection | collect more diverse demonstrations | objects of different shapes & sizes vary positions & orientations vary environmental positions | less need to recollect data when environments change better recognition of different objects in different environments |
+| data processing | adaptive action chunking | instead of using the same chunk size for every situation, the robot could use different chunk sizes depending on the task | more responsive greater precision during movements that require specificity |
+| data processing | optimise action chunk size | experiment with different action chunk sizes & compare their performances too few actions may be inefficient too many actions may confuse the robot | balance between planning and efficiency |
+| refinement | use failure-based data collection  | introduce a feedback loop when a robot fails repeatedly at a particular task deploy trained model identify unsuccessful tasks collect additional demonstrations of difficult situations add to training dataset retrain & evaluate ACT model | less time wasted collecting data more targeted training better performance |
+
+# 4 dec
+## YOLO (You Only Look Once)
+- YOLO (You Only Look Once) is a computer programme that carries out the task of object detection in images 
+  - “a single neural network that predicts boxes & what’s inside them straight from the whole image in one go”
+  - imagine that you are looking at a messy room: in one glance, you can tell that there is a table, a toy, a book etc. etc.
+
+### how it works
+1. resize the picture
+- resizes the image to 448x448 pixels
+- makes every photo the same size so it fits the same frame
+
+2. draws a grid
+- lays a net of squares over the picture (overlays it with a grid)
+
+3. each square searches for an object
+- if the centre of an object falls in a square, the square is responsible for finding the object
+  - pretend the square is like a helper, and all the squares are a team
+
+4. each square draws guesses
+- bounding boxes are drawn, which are rectangles around each object the box has found
+  - confidence
+    - how sure it is that there is something there
+    - how sure it is that the box fits the object well
+  - what the thing probably is
+
+5. clean up the extras
+- when 2 squares both draw a box around the same thing, a step called non-max suppression keeps the best box & erases the copies
+
+6. pick the best one
+- boxes with high enough confidence to stay
+
+### neural network
+- YOLO’s brain is a neural network
+  - 24 convolutional layers followed by 2 fully connected layers
+    - convolutional layers: “magnifying glass” that slides over the picture hunting for patterns, like edges or fur
+    - fully connected layers: “decision maker” part that looks at the clues & makes the final guess
+- early layers spot simple things like edges, lines & colours
+- middle layers put these things together
+  - eg. “round shape + 2 triangles on top” = maybe cat ears
+- last layers decide “it is a cat”
+
+### convolutional layers
+- imagine you have small magnifying glass with a special pattern on it
+  - slide it across a picture, one stop at a time
+  - whenever it finds an up-and-down line, it marks that spot on a new sheet of paper
+  - it is called a filter (or kernel) & sliding it over the picture is called convolution
+  - convolutional layer is a group of these magnifying glasses, hunting for different patterns
+it is useful because...
+- it finds a pattern anywhere
+- it’s efficient
+- builds up understanding in steps
+
+how YOLO got smart
+1. pretraining
+- first practiced on ImageNet, a huge collection of labelled pictures with 1000 categories, for about a week
+
+2. detection training
+- practiced on pictures where humans had already drawn the correct boxes
+correct answers are called the ground truth, which it is graded against
+
+3. mistake-based learning
+- every time YOLO guessed wrong, a score called the loss function said how wrong it was, & the network adjusted itself to do better
+
+## waypoints
+- a waypoint is a specific location/pose that the robot moves to, passes through, or stops at as a part of a programmed route/action
+  - characterised by its coordinates, consisting of positional data (x,y,z) and orientation (pitch, roll, yaw)
+    - pitch: tilting up and down like going up and down a slope
+    - roll: clockwise/anticlockwise turning
+    - yaw: moving left and right like a snake without turning
+- serves as an intermediate step to guide the arm from a starting position to the final destination
+- they can represent
+  - physical locations a robot must visit
+  - positions where a robot has to perform a specific task
+  - intermediate points that guide a robot around obstacles
+changes in direction or movement along a route
+
+### workflow of waypoints
+1. set up the workspace
+- the environment using cameras etc so the robot knows where the obstacles are
+- preferably use a consistent environment
+
+2. define waypoints 
+- enter coordinates either by manually keying them in or clicking on a digital map
+- move the robot to that position selected and save that point as a waypoint
+
+3. sequence the path
+- link the waypoints into a route either by stopping at every point or by blending all smoothly into one continuous motion
+- attach tasks to each waypoint, such as pausing, picking up/putting down an object
+
+4. plan trajectory
+- calculate a safe route or joint trajectory between waypoints, generating a path
+- some sensors can detect unexpected obstacles in unfamiliar environments and reroute/pause as needed
+
+5. execute and refine
+- start the sequence and watch the progress and waypoint completion status
+  - waypoint completion status indicates whether the specific checkpoint along the planned route has been reached, finished, skipped, or is still pending
+- shift coordinates, add intermediate points or tweak relevant data if the motion is not what is expected
 
 
 
