@@ -31,5 +31,4 @@
 - Laser cutting of joints for materials used for set-up
 - Learning of robotic arm tel-operation for SO101 and AgileX
 - Coding of interactive APP teaching Active Chunking Transformers (ACT) with Claude AI model
-![laser gears](../assets/images/IMG_2773.JPEG)
 - Design of joints version 2.0 for transport set-up
