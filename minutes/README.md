@@ -23,6 +23,7 @@
 - Introduction to data pipeline
 - Sharing of research information with group
 - Discussion and prototyping of set-up for robotic arm transportation
+![robotic_arm movement_plan](../assets/images/IMG_1087.JPEG)
 - Laser cutting of materials used for set-up
 
 ## 3 dec
