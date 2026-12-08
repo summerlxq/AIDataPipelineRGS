@@ -46,7 +46,7 @@
 - Start of YOLO (You Only Look Once) programming for plum & strawberry recognition with Claude AI
 
 ## 8 dec (Tuesday)
-- Collection of data sets for ViperX arm and SO101 to pick up a plum with ACT (to be used with YOLO in final project)
+- Collection of data sets for AgileX arm and SO101 to pick up a plum with ACT (to be used with YOLO in final project)
 - 3D printing of ducks to test picking-up of smaller objects
 - Testing of revised claw design 
 - Continued coding with Claude AI for troubleshooting
